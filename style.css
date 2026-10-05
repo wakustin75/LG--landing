@@ -36,6 +36,13 @@ p {
   text-decoration: underline;
 }
 
+.form-message {
+  color: #a32626;
+  font-size: 14px;
+  min-height: 20px;
+  margin: 8px 0 0;
+}
+
 @media (max-width: 420px) {
   .container {
     margin: 24px 12px;
