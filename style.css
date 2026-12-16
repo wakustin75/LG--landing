@@ -49,3 +49,58 @@ p {
     padding: 20px 16px;
   }
 }
+* {
+  box-sizing: border-box;
+}
+
+body {
+  line-height: 1.6;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dce8dc;
+}
+
+.site-nav a {
+  color: #176b28;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.site-intro {
+  padding: 28px 0;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #dce8dc;
+}
+
+.brand-name {
+  color: #176b28;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.site-intro h2 {
+  color: #24372a;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.site-intro .primary-link {
+  margin-top: 0;
+}
+
+#sib-form {
+  scroll-margin-top: 24px;
+}
