@@ -1,263 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Stinson | BuilderShifts</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Stinson Wakuk | BuilderShifts</title>
+  <meta name="description"
+        content="Meet Stinson Wakuk, a truck driver, husband and father building better habits, greater stability and more time with family.">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #eef5ee;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            line-height: 1.7;
-        }
+  <style>
+    :root {
+      --green: #216344;
+      --dark: #19372a;
+      --ink: #293b32;
+      --muted: #526359;
+      --cream: #f5f7f2;
+      --line: #dce5db;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 50px auto;
-            background: white;
-            padding: 50px;
-            border-radius: 12px;
-            box-shadow: 0 0 20px rgba(0,0,0,.08);
-        }
+    * { box-sizing: border-box; }
 
-        h1 {
-            color: #1b7f1b;
-            text-align: center;
-            margin-bottom: 30px;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+    }
 
-        h2 {
-            color: #1b7f1b;
-            margin-top: 40px;
-        }
+    a { color: var(--green); }
 
-        ul {
-            padding-left: 20px;
-        }
+    a:focus-visible {
+      outline: 3px solid #b27020;
+      outline-offset: 4px;
+    }
 
-        li {
-            margin-bottom: 10px;
-        }
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+    }
 
-        .button {
-            display: inline-block;
-            background: #1b7f1b;
-            color: white;
-            text-decoration: none;
-            padding: 15px 30px;
-            border-radius: 8px;
-            margin-top: 20px;
-            font-weight: bold;
-        }
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      padding: 10px;
+      background: white;
+      z-index: 10;
+    }
 
-        .center {
-            text-align: center;
-        }
-    </style>
+    .skip-link:focus { top: 10px; }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .brand {
+      color: var(--dark);
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+    }
+
+    nav a {
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .intro {
+      padding: 60px 0 32px;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    h1, h2, h3 {
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 58px);
+      letter-spacing: -2px;
+      margin: 0 0 22px;
+    }
+
+    h2 {
+      font-size: clamp(27px, 4vw, 34px);
+      letter-spacing: -1px;
+      margin: 0 0 20px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 0 0 16px;
+    }
+
+    p { margin: 0 0 18px; }
+    .lead { font-size: 20px; }
+    .muted { color: var(--muted); }
+
+    figure { margin: 0 0 44px; }
+
+    .family-photo {
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    figcaption {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .story {
+      max-width: 760px;
+      padding-bottom: 24px;
+    }
+
+    .story section {
+      margin-bottom: 40px;
+    }
+
+    .goals {
+      padding-left: 22px;
+    }
+
+    .goals li {
+      margin-bottom: 10px;
+    }
+
+    .resources {
+      background: white;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 52px 0;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--cream);
+      min-width: 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 8px;
+      max-width: 100%;
+    }
+
+    .button:hover { background: var(--dark); }
+
+    .livegood {
+      max-width: 760px;
+      padding: 52px 0;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 36px 0;
+      background: white;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px 30px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    footer p { max-width: 850px; }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      nav { gap: 12px 20px; }
+      .intro { padding-top: 36px; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 20px; }
+      .resources, .livegood { padding: 36px 0; }
+    }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="container">
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">BuilderShifts</a>
 
-<h1>Still Driving. Still Building.</h1>
-<figure style="margin: 24px 0 32px;">
-  <img src="family.jpeg"
-       alt="A family moment at the football field"
-       style="display: block; width: 100%; height: auto;
-              border-radius: 12px;"
-       loading="lazy">
-  <figcaption style="text-align: center; color: #526359;
-                     font-size: 15px; margin-top: 12px;">
-    Family is at the heart of what I'm building.
-  </figcaption>
-</figure>
-<p class="center"><a href="index.html">Get the free Stability Workbook</a></p>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" aria-current="page">About Stinson</a>
+        <a href="index.html#workbook">Free Workbook</a>
+      </nav>
+    </div>
+  </header>
 
-<p>
-I'm Stinson Wakuk.
-</p>
+  <main id="main">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="about-title">
+        <p class="eyebrow">Meet Stinson Wakuk</p>
+        <h1 id="about-title">Still driving. Still building.</h1>
 
-<p>
-I'm an OTR truck driver, husband, and father of four.
-</p>
+        <p class="lead">
+          I'm an OTR truck driver, husband and father of four.
+          I'm working toward a future with more stability,
+          more options and more time with family.
+        </p>
 
-<p>
-For years, I believed the answer to financial pressure was simple:
-</p>
+        <p class="muted">
+          Faith and family guide that work.
+          BuilderShifts is where I share what I'm learning
+          while still earning a living on the road.
+        </p>
+      </section>
 
-<p>
-Work more hours.<br>
-Take more loads.<br>
-Stay out longer.
-</p>
+      <figure>
+        <img class="family-photo"
+             src="family.jpeg"
+             alt="A family moment at the football field">
+        <figcaption>
+          Family is at the heart of what I'm building.
+        </figcaption>
+      </figure>
 
-<p>
-The problem was that every extra dollar required more of my time.
-</p>
+      <div class="story">
+        <section aria-labelledby="why-title">
+          <h2 id="why-title">Why I started BuilderShifts</h2>
 
-<p>
-Eventually, I realized that if I wanted a different future, I needed more than another paycheck. I needed better systems, better habits, and better options.
-</p>
+          <p>
+            For years, my answer to financial pressure was to
+            work more hours, take more loads and stay out longer.
+            Every extra dollar required more of my time,
+            including time away from family.
+          </p>
 
-<p>
-BuilderShifts is where I document that journey.
-</p>
+          <p>
+            I began looking for better habits, better systems
+            and ways to create income beyond the hours I drive.
+            I wanted to make progress without adding more chaos
+            to an already demanding life.
+          </p>
 
-<p>
-Not from a beach.
-</p>
+          <p>
+            That work is still in progress. BuilderShifts
+            documents the steps, setbacks and lessons along the way.
+          </p>
+        </section>
 
-<p>
-Not from a stage.
-</p>
+        <section aria-labelledby="goals-title">
+          <h2 id="goals-title">What I'm working toward</h2>
 
-<p>
-From the driver's seat of a truck.
-</p>
+          <ul class="goals">
+            <li>Better health and everyday routines.</li>
+            <li>Emergency savings and greater financial stability.</li>
+            <li>Income not tied entirely to hours worked.</li>
+            <li>More time with family and more choices for the future.</li>
+          </ul>
+        </section>
 
-<h2>What I'm Building</h2>
+        <section aria-labelledby="for-title">
+          <h2 id="for-title">Who this is for</h2>
 
-<ul>
-<li>Better health</li>
-<li>Emergency savings</li>
-<li>Financial stability</li>
-<li>More family time</li>
-<li>Income not tied entirely to hours worked</li>
-<li>A future with more options and less stress</li>
-</ul>
+          <p>
+            BuilderShifts is for working people who feel the
+            pressure of rising expenses and limited time.
+            You might be a truck driver, a parent or someone
+            trying to build a stronger foundation alongside
+            a full work schedule.
+          </p>
 
-<h2>Why I Share It Publicly</h2>
+          <p>
+            I share personal experience and what I'm learning.
+            I'm still building, and I aim to be honest about
+            both progress and mistakes.
+          </p>
+        </section>
+      </div>
+    </div>
 
-<p>
-I don't have everything figured out.
-</p>
+    <section class="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <p class="eyebrow">Choose a starting point</p>
+        <h2 id="resources-title">Practical resources</h2>
 
-<p>
-I'm not a financial advisor.
-</p>
+        <div class="resource-grid">
+          <article class="card">
+            <h3>The Stability Workbook</h3>
 
-<p>
-I'm not a guru.
-</p>
+            <p>
+              A free seven page workbook to review your health
+              habits, finances, emergency fund and future options,
+              then choose a manageable next step.
+            </p>
 
-<p>
-I'm simply documenting what I'm learning while still living it every day.
-</p>
+            <p class="small">
+              Signup includes the workbook and BuilderShifts
+              followup emails. You can unsubscribe at any time.
+            </p>
 
-<p>
-The wins. The setbacks. The lessons.
-</p>
+            <a class="button" href="index.html#workbook">
+              Get the free workbook
+            </a>
 
-<p>
-If something helps me move forward, I'll share it.
-</p>
+            <p class="small" style="margin-top:16px;">
+              Already subscribed? Use the download link in
+              “Your BuilderShifts Workbook Is Ready.”
+              You do not need to sign up again.
+            </p>
+          </article>
 
-<p>
-If I make mistakes, I'll share those too.
-</p>
+          <article class="card">
+            <h3>Explore your wellness habits</h3>
 
-<p>
-My hope is that others can learn from both.
-</p>
+            <p>
+              LiveGood's free wellness questionnaire asks about
+              your routines and goals. It provides general
+              wellness suggestions and LiveGood product
+              recommendations.
+            </p>
 
-<h2>Who BuilderShifts Is For</h2>
+            <p>
+              It is not a medical diagnosis.
+              No purchase is required.
+            </p>
 
-<p>
-Working people.
-</p>
+            <p class="small">
+              I am a LiveGood affiliate and may earn a commission
+              if you purchase through my links.
+            </p>
 
-<p>
-Truck drivers.
-</p>
+            <a class="button"
+               href="https://www.myfreehealthreport.com/stinsonwakuk"
+               target="_blank"
+               rel="noopener noreferrer">
+              Take the wellness questionnaire
+            </a>
 
-<p>
-Parents.
-</p>
+            <p class="small" style="margin-top:16px;">
+              Opens on LiveGood's website in a new tab.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<p>
-Anyone feeling stuck between rising expenses and limited time.
-</p>
+    <div class="wrap">
+      <section class="livegood" aria-labelledby="livegood-title">
+        <p class="eyebrow">One option I use and share</p>
+        <h2 id="livegood-title">My LiveGood journey</h2>
 
-<p>
-Anyone trying to improve their health, finances, and future one step at a time.
-</p>
+        <p>
+          LiveGood is one of the options I use and share.
+          It offers a wellness membership with member pricing
+          on products, plus an optional affiliate opportunity.
+          You can review the information before deciding
+          whether it fits your needs.
+        </p>
 
-<h2>Start Here</h2>
+        <p>
+          BuilderShifts is my personal platform and is separate
+          from LiveGood. I am a LiveGood member and affiliate.
+          If you purchase products or join through my links,
+          I may earn a commission.
+        </p>
 
-<p>
-The Stability Workbook was created for people who want a simple way to evaluate where they are today and identify what to improve next.
-</p>
+        <p>
+          Building income takes work, and no income is guaranteed.
+          The affiliate opportunity is optional and separate
+          from simply using the membership.
+        </p>
 
-<p>
-No hype.
-</p>
+        <p>
+          The overview below includes LiveGood's business
+          presentation and a separate reservation form.
+          You do not need to complete that form to receive
+          your BuilderShifts workbook.
+        </p>
 
-<p>
-No pressure.
-</p>
+        <a class="button"
+           href="https://www.LiveGoodTour.com/stinsonwakuk"
+           target="_blank"
+           rel="noopener noreferrer">
+          Explore the LiveGood overview
+        </a>
 
-<p>
-Just practical steps.
-</p>
+        <p class="small" style="margin-top:16px;">
+          Opens on LiveGood's website in a new tab.
+          Review current pricing and terms there.
+        </p>
+      </section>
+    </div>
+  </main>
 
-<div class="center">
-   <a class="button" href="index.html#workbook">
-    Get the Free Stability Workbook
-</a>
-</div>
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <strong>BuilderShifts · Stinson Wakuk</strong>
 
-<h2>My LiveGood Journey</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#workbook">Free Workbook</a>
+        </div>
+      </div>
 
-<p>
-BuilderShifts is my independent personal platform. LiveGood is one of the options I use and share. It offers a wellness membership with member pricing on products. The membership is currently $9.95 per month or $99.95 per year. You can look at the information without joining or buying anything.
-</p>
+      <p class="small">
+        BuilderShifts is Stinson Wakuk's personal platform.
+        I am a LiveGood affiliate and may earn commissions
+        from purchases or memberships through my links.
+        No income is guaranteed.
+      </p>
 
-<p>
-I am a LiveGood member and independent affiliate. If you purchase products or join through one of my links, I may earn a commission. The affiliate opportunity is optional and separate from simply using the membership. Building an income takes work, and no income is guaranteed.
-</p>
-<h2>Explore Your Wellness Habits</h2>
+      <p class="small">
+        Content shares personal experience and general
+        information. It is not medical or financial advice.
+      </p>
 
-<p>
-Want to reflect on your daily habits? LiveGood's free wellness
-questionnaire asks about your routines and goals, then provides
-general wellness suggestions and LiveGood product recommendations.
-It is not a medical diagnosis, and no purchase is required.
-</p>
-
-<p>
-I am a LiveGood affiliate and may earn a commission if you
-purchase through my links.
-</p>
-
-<div class="center">
-  <a class="button"
-     href="https://www.myfreehealthreport.com/stinsonwakuk"
-     target="_blank"
-     rel="noopener noreferrer">
-    Take the LiveGood Wellness Questionnaire
-  </a>
-</div>
-<h2>What Happens Next</h2>
-
-<p>
-You can open the overview below, ask questions, or decide it is not a fit. The overview takes you to my LiveGood link, where you can review the details before making any decision. I respect a no and will not pressure you to join.
-</p>
-
-<div class="center">
-    <a class="button"
-       href="https://www.LiveGoodTour.com/stinsonwakuk"
-       target="_blank"
-       rel="noopener noreferrer">
-        Review the LiveGood Overview
-    </a>
-</div>
-
-</div>
-
+      <p class="small">
+        © 2026 BuilderShifts. All rights reserved.
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
